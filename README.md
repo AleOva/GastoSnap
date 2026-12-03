@@ -34,3 +34,29 @@ Aplicación móvil y web para el registro y control de gastos personales, desarr
 cd gastosnap-backend
 npm install
 node server.js
+El servidor quedará escuchando en http://localhost:3000.
+
+###3. Frontend (Web)
+Bash
+
+cd gastosnap-frontend
+npm install
+ionic serve
+
+La aplicación web se abrirá en http://localhost:8100.
+
+###4. Despliegue en Android (dispositivo físico por USB)
+
+    Conecta el teléfono con Depuración USB activada y redirige el puerto del backend:
+    Bash
+
+    adb reverse tcp:3000 tcp:3000
+
+    Compila, sincroniza y ejecuta en Android:
+    Bash
+
+    ionic build
+    npx cap sync android
+    npx cap open android
+
+    (O ejecuta directamente con npx cap run android).
